@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sports Games</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container center">
+    <h1>Welcome to Sports Games</h1>
+    <div class="button-group">
+      <button onclick="goToTable('nba')">NBA</button>
+      <button onclick="goToTable('nfl')">NFL</button>
+      <button onclick="goToTable('football')">Football</button>
+    </div>
+  </div>
+
+  <script>
+    function goToTable(type) {
+      // Pass type in query param
+      window.location.href = `table.html?type=${type}`;
+    }
+  </script>
+</body>
+</html>

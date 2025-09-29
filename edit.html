@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Edit Game</h1>
+    <form id="editForm"></form>
+  </div>
+
+  <script>
+    const game = JSON.parse(localStorage.getItem('selectedGame'));
+    const league = localStorage.getItem('selectedLeague'); // 'nfl' or 'nba'
+    const form = document.getElementById('editForm');
+
+    const API_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR2c3J2b3JybGlzaHRta3NxcnBqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTcxNDQ5NDIsImV4cCI6MjA3MjcyMDk0Mn0.AO6-BW0ohGoEedh5MO5FYRs3BHrnOj_LeQcPhfhd4co";
+    const BASE_URL = `https://tvsrvorrlishtmksqrpj.supabase.co/rest/v1/${league}`;
+
+    if (!game) {
+      form.innerHTML = '<p>No game selected.</p>';
+    } else {
+      Object.keys(game).forEach(key => {
+        form.innerHTML += `
+          <label>${key}</label>
+          <input type="text" id="${key}" value="${game[key]}">
+        `;
+      });
+
+      form.innerHTML += `<button type="button" onclick="saveGame()">Save</button>`;
+    }
+
+    async function saveGame() {
+      const updatedGame = {};
+      Object.keys(game).forEach(key => {
+        updatedGame[key] = document.getElementById(key).value;
+      });
+
+      const gameId = updatedGame.game_id;
+
+      try {
+        const res = await fetch(`${BASE_URL}?game_id=eq.${gameId}`, {
+          method: "PATCH",
+          headers: {
+            "apikey": API_KEY,
+            "Authorization": `Bearer ${API_KEY}`,
+            "Content-Type": "application/json",
+            "Prefer": "return=representation"
+          },
+          body: JSON.stringify(updatedGame)
+        });
+
+        if (res.ok) {
+          const result = await res.json();
+          alert("Game updated successfully!");
+          console.log("Updated record:", result);
+          window.location.href = `table.html?type=${league}`;
+        } else {
+          const err = await res.text();
+          alert("Failed to update: " + err);
+        }
+      } catch (error) {
+        console.error(error);
+        alert("Error updating game");
+      }
+    }
+  </script>
+</body>
+</html>
