@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login | Sports Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="auth-container">
+    <h1>Welcome Back 👋</h1>
+    <p class="subtitle">Sign in to access your sports dashboard</p>
+    <form id="loginForm">
+      <label>Username</label>
+      <input type="text" id="username" placeholder="Enter username" required>
+      
+      <label>Password</label>
+      <input type="password" id="password" placeholder="Enter password" required>
+      
+      <button type="submit">Login</button>
+      <p id="error" class="error"></p>
+    </form>
+  </div>
+
+  <script>
+    const USERNAME = "JGitu";
+    const PASSWORD = "Wanheda2025.";
+
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const user = document.getElementById("username").value.trim();
+      const pass = document.getElementById("password").value.trim();
+
+      if (user === USERNAME && pass === PASSWORD) {
+        localStorage.setItem("loggedIn", "true");
+        window.location.href = "index.html";
+      } else {
+        document.getElementById("error").textContent = "Invalid credentials. Try again.";
+      }
+    });
+  </script>
+</body>
+</html>
